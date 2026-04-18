@@ -1,0 +1,698 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitamin B6: Comprehensive Clinical Guide</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* iOS-Style Animated Gradient Background */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden; 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(-45deg, #ff2a6d, #05d5ff, #558df0, #b224ef, #ff8c00);
+            background-size: 300% 300%;
+            animation: gradientBG 25s ease infinite;
+            color: #ffffff;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Fixed 16:9 Presentation Canvas */
+        #presentation-area {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 1920px;
+            height: 1080px;
+            transform-origin: center center;
+        }
+
+        /* Glassmorphism Slide Design */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 60px 80px;
+            box-sizing: border-box;
+            background: rgba(15, 20, 35, 0.45);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease-in-out;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
+
+        /* Typography Formatting */
+        h1 { 
+            font-size: 4.5rem; 
+            margin: 0 0 20px 0; 
+            background: linear-gradient(135deg, #ffffff, #b3d4ff); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            font-weight: 700;
+        }
+        h2 { 
+            font-size: 3.2rem; 
+            margin: 0 0 30px 0; 
+            border-bottom: 3px solid rgba(255,255,255,0.2); 
+            padding-bottom: 15px; 
+            display: inline-block;
+            font-weight: 700;
+        }
+        h3 { 
+            font-size: 2.2rem; 
+            color: #a1c4fd; 
+            margin: 0 0 15px 0; 
+            font-weight: 700;
+        }
+        p, li { 
+            font-size: 1.55rem; 
+            line-height: 1.6; 
+            margin-bottom: 15px; 
+            color: #f8fafc; 
+        }
+        ul { padding-left: 30px; }
+        li { margin-bottom: 12px; }
+        strong { color: #ffd166; font-weight: 700; }
+
+        /* Glass Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            box-sizing: border-box;
+            height: 100%;
+        }
+
+        /* Layout Grids */
+        .grid-2 { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 40px; height: 100%; }
+        .grid-2-even { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+
+        /* 3D Floating Images */
+        .img-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1500px;
+            height: 100%;
+        }
+        .img-3d {
+            width: 90%;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5), inset 0 0 0 1px rgba(255,255,255,0.3);
+            object-fit: cover;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(0,0,0,0.25);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        th, td { padding: 18px 25px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 1.4rem; }
+        th { color: #a1c4fd; background: rgba(0,0,0,0.4); font-weight: bold; }
+
+        /* Slide Controls (Arrows) */
+        .nav-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .nav-btn:hover { background: rgba(255, 255, 255, 0.3); box-shadow: 0 0 20px rgba(255,255,255,0.4); }
+        .nav-btn:disabled { opacity: 0.2; cursor: not-allowed; }
+        #prevBtn { left: 20px; }
+        #nextBtn { right: 20px; }
+
+        /* Save to PDF Button */
+        .pdf-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .pdf-btn:hover { background: rgba(255, 255, 255, 0.3); }
+
+        /* Slide Counter */
+        .slide-counter {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            font-size: 1.4rem;
+            color: rgba(255,255,255,0.6);
+            font-weight: bold;
+        }
+
+        /* Print Settings for PDF Export */
+        @media print {
+            @page { size: 1920px 1080px landscape; margin: 0; }
+            body { 
+                background: #111424 !important; 
+                -webkit-print-color-adjust: exact !important; 
+                print-color-adjust: exact !important; 
+            }
+            #presentation-area {
+                position: relative;
+                top: auto; left: auto;
+                transform: none !important;
+                width: 100%; height: auto;
+            }
+            .slide {
+                position: relative;
+                opacity: 1; visibility: visible;
+                width: 1920px; height: 1080px;
+                page-break-after: always;
+                page-break-inside: avoid;
+                background: #1c2135 !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+            }
+            .nav-btn, .pdf-btn { display: none !important; }
+            .img-3d { box-shadow: 0 10px 20px rgba(0,0,0,0.5) !important; }
+            .glass-card { background: rgba(255,255,255,0.05) !important; box-shadow: none !important; border: 1px solid rgba(255,255,255,0.1) !important; }
+            h1 { background: none !important; -webkit-text-fill-color: #ffffff !important; color: #ffffff !important; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Global Controls -->
+<button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+<button class="nav-btn" id="nextBtn" onclick="changeSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
+<button class="pdf-btn" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> Save as PDF</button>
+
+<!-- Presentation Canvas -->
+<div id="presentation-area">
+    
+    <!-- Slide 1: Introduction -->
+    <div class="slide active">
+        <div class="grid-2">
+            <div>
+                <h1>Vitamin B6 <br><span style="color: #a1c4fd; font-size: 3.5rem;">(Pyridoxine)</span></h1>
+                <p><strong>Vitamin B6</strong> is defined as a water-soluble vitamin that is essential for maintaining normal physiological functions in the human body. It does not consist of a single compound; rather, it comprises a group of structurally related compounds, namely <strong>pyridoxine, pyridoxal, and pyridoxamine</strong>.</p>
+                <p>These forms are collectively referred to as vitamin B6, and they can be converted within the body into the active coenzyme form known as <strong>pyridoxal phosphate (PLP)</strong>, which plays a crucial role in numerous enzymatic reactions, particularly those involved in amino acid metabolism.</p>
+            </div>
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1618042164219-62c820f10723?q=80&w=1000&auto=format&fit=crop" class="img-3d" alt="">
+            </div>
+        </div>
+        <div class="slide-counter">1 / 15</div>
+    </div>
+
+    <!-- Slide 2: Chemical Nature & Discovery -->
+    <div class="slide">
+        <h2><i class="fa-solid fa-flask"></i> Chemical Nature, Stability & Discovery</h2>
+        <div class="grid-2">
+            <div>
+                <div class="glass-card" style="margin-bottom: 30px;">
+                    <h3>Historical Context</h3>
+                    <p>The discovery of vitamin B6 dates back to the early 20th century, identified during nutritional studies aimed at understanding deficiency-related diseases. The pure compounds were isolated and structurally characterized in the <strong>1930s</strong>, clarifying their role in preventing deficiency disorders.</p>
+                </div>
+                <div class="glass-card">
+                    <h3>Chemical Nature & Stability</h3>
+                    <ul>
+                        <li><strong>Solubility:</strong> Water-soluble limited body stores, regular intake needed. Excess quantities are excreted in the urine.</li>
+                        <li><strong>Instability:</strong> Degraded by prolonged cooking, light exposure, and long storage.</li>
+                        <li><strong>Clinical implication:</strong> Recommend gentle cooking (steaming, roasting) and minimal water to preserve B6.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=1000&auto=format&fit=crop" class="img-3d" alt="">
+            </div>
+        </div>
+        <div class="slide-counter">2 / 15</div>
+    </div>
+
+    <!-- Slide 3: Metabolism Overview -->
+    <div class="slide">
+        <h2><i class="fa-solid fa-bolt"></i> Metabolism Overview</h2>
+        <div class="grid-2">
+            <div>
+                <div class="glass-card" style="margin-bottom: 30px;">
+                    <h3>🔹 Definition of Metabolism</h3>
+                    <p>It is the set of chemical reactions that occur in the body to maintain life. It is divided into:</p>
+                    <ul>
+                        <li><strong>Anabolism:</strong> building large molecules.</li>
+                        <li><strong>Catabolism:</strong> breaking down molecules to produce energy.</li>
+                    </ul>
+                </div>
+                <div class="glass-card">
+                    <h3>🔹 Importance & Enzymes</h3>
+                    <ul>
+                        <li>Produces energy required by the body, builds and renews cells, regulates vital processes.</li>
+                        <li><strong>Role of Enzymes:</strong> Act as catalysts to speed up chemical reactions. Sometimes require helper molecules called <strong>Coenzymes</strong> (e.g., Vitamin B6 / PLP).</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1633412802994-5c058f151b66?q=80&w=1000&auto=format&fit=crop" class="img-3d" alt="">
+            </div>
+        </div>
+        <div class="slide-counter">3 / 15</div>
+    </div>
+
+    <!-- Slide 4: Biochemical Roles -->
+    <div class="slide">
+        <h2><i class="fa-solid fa-dna"></i> Biochemical Roles - Enzymology</h2>
+        <p>PLP acts as a catalytic coenzyme in transamination, decarboxylation, racemization and elimination reactions. Key functional categories include:</p>
+        <div class="grid-3" style="margin-top: 30px;">
+            <div class="glass-card">
+                <h3>🥩 Amino Acid Metabolism</h3>
+                <p>Contributes to the breakdown of amino acids. Helps convert them into energy or other compounds needed by the body.</p>
+                <p>PLP enables transamination for amino acid interconversion; catabolism of amino acids for energy and gluconeogenesis support during fasting.</p>
+            </div>
+            <div class="glass-card">
+                <h3>🩸 Heme Biosynthesis</h3>
+                <p>PLP is required for 6-aminolevulinic acid (ALA) synthase activity and subsequent porphyrin formation.</p>
+                <p>This is absolutely essential for hemoglobin synthesis and preventing anemia.</p>
+            </div>
+            <div class="glass-card">
+                <h3>🧠 Neurotransmitter Production</h3>
+                <p>PLP is needed for decarboxylation reactions that form serotonin, dopamine, GABA, and norepinephrine.</p>
+                <p>This links nutrition directly to mood, cognition, and seizure threshold.</p>
+            </div>
+        </div>
+        <div class="slide-counter">4 / 15</div>
+    </div>
+
+    <!-- Slide 5: Nervous System Deep Dive -->
+    <div class="slide">
+        <h2><i class="fa-solid fa-brain"></i> Nervous System Functions</h2>
+        <div class="grid-2">
+            <div>
+                <div class="glass-card">
+                    <p>Vitamin B6 (Pyridoxine) is an essential vitamin in the body and plays a key role in the synthesis of neurotransmitters in the nervous system. Its active form, pyridoxal phosphate (PLP), acts as a coenzyme for enzymes that convert amino acids into different neurotransmitters.</p>
+                    <ul>
+                        <li><strong>Serotonin:</strong> helps regulate mood, sleep, and reduce anxiety</li>
+                        <li><strong>Dopamine:</strong> involved in focus, movement, and reward sensation</li>
+                        <li><strong>GABA (Gamma-Aminobutyric Acid):</strong> an inhibitory neurotransmitter that calms the nervous system and reduces stress</li>
+                        <li><strong>Norepinephrine:</strong> involved in attention and stress response</li>
+                    </ul>
+                    <p><em>Through these roles, Vitamin B6 helps maintain a balance between excitatory and inhibitory neurotransmitters, which supports nervous system health, improves mood, enhances sleep quality, and increases concentration.</em></p>
+                </div>
+            </div>
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?q=80&w=1000&auto=format&fit=crop" class="img-3d" alt="[attachment_0](attachment)">
+            </div>
+        </div>
+        <div class="slide-counter">5 / 15</div>
+    </div>
+
+    <!-- Slide 6: Blood & Glycogen -->
+    <div class="slide">
+        <h2><i class="fa-solid fa-heart-pulse"></i> Blood Formation & Glycogen</h2>
+        <div class="grid-2-even" style="margin-top: 30px;">
+            <div class="glass-card">
+                <h3>🩸 Blood Formation</h3>
+                <p>Vitamin B6 (Pyridoxine) plays an important role in the formation of hemoglobin in red blood cells by participating in the synthesis of the heme part.</p>
+                <p>In its active form (PLP), it acts as a coenzyme in converting glycine and other compounds into porphyrin, which is then transformed into heme.</p>
+                <p>Heme is the iron-containing component responsible for oxygen transport in the blood. Therefore, Vitamin B6 helps in the proper formation of hemoglobin and improves the blood’s ability to carry oxygen to body tissues.</p>
+            </div>
+            <div class="glass-card">
+                <h3>🔋 Converting Glycogen to Glucose</h3>
+                <ul>
+                    <li>Participates in the process of glycogenolysis (breakdown of glycogen).</li>
+                    <li>Helps produce glucose to provide energy, especially during fasting or physical activity.</li>
+                    <li><strong>Its importance:</strong> Maintains blood sugar levels. Supports physical activity and vital body functions.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-counter">6 / 15</div>
+    </div>
+
+    <!-- Slide 7: Dietary Sources -->
+    <div class="slide">
+        <h2><i class="fa-solid fa-utensils"></i> Dietary Sources of Vitamin B6</h2>
+        <div class="grid-3" style="margin-top: 30px;">
+            <div class="glass-card">
+                <h3>🥩 Animal Sources</h3>
+                <p><em>(High Bioavailability)</em></p>
+                <ul>
+                    <li>Liver</li>
+                    <li>Red meat</li>
+                    <li>Chicken</li>
+                    <li>Fish (tuna, salmon)</li>
+                    <li>Eggs</li>
+                </ul>
+            </div>
+            <div class="glass-card">
+                <h3>🌾 Plant Sources</h3>
+                <p><em>(Variable Bioavailability)</em></p>
+                <ul>
+                    <li><strong>Whole grains:</strong> oats, wheat, brown rice</li>
+                    <li><strong>Legumes</strong></li>
+                    <li><strong>Vegetables:</strong> Potatoes, Sweet potatoes, Carrots</li>
+                </ul>
+            </div>
+            <div class="glass-card">
+                <h3>🍌 Fruits, Nuts & Seeds</h3>
+                <ul>
+                    <li><strong>Fruits:</strong> Bananas, Avocados, Oranges (Citrus fruits)</li>
+                    <li><strong>Nuts:</strong> Peanuts, Almonds</li>
+                    <li><strong>Seeds:</strong> Sunflower seeds</li>
+                </ul>
+            </div>
+        </div>
+        <div class="img-container" style="height: 300px; margin-top: 40px;">
+            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=1500&auto=format&fit=crop" class="img-3d" style="height: 100%; object-fit: cover;" alt="[attachment_1](attachment)">
+        </div>
+        <div class="slide-counter">7 / 15</div>
+    </div>
+
+    <!-- Slide 8: Factors Affecting -->
+    <div class="slide">
+        <h2><i class="fa-solid fa-chart-line"></i> Factors Affecting Availability</h2>
+        <div class="grid-2-even" style="margin-top: 30px;">
+            <div class="glass-card">
+                <h3>🍽️ Food & Lifestyle Factors</h3>
+                <ul>
+                    <li><strong>Overcooking</strong> → reduces the vitamin.</li>
+                    <li><strong>Boiling in large amounts of water</strong> → vitamin is lost in water.</li>
+                    <li><strong>Long storage</strong> → reduces nutritional value.</li>
+                    <li><strong>Exposure to light and air</strong> → causes vitamin loss.</li>
+                    <li><strong>Lifestyle:</strong> Alcohol → reduces absorption. Malnutrition → leads to deficiency.</li>
+                </ul>
+            </div>
+            <div class="glass-card">
+                <h3>🧍‍♀️ Physiological Factors & 💊 Drugs</h3>
+                <ul>
+                    <li><strong>Physiological:</strong> Gastrointestinal problems → reduce absorption. Liver and kidney diseases → affect utilization. Aging → decreases absorption.</li>
+                    <li><strong>Drugs:</strong> Tuberculosis drugs, Oral contraceptive pills, Some anti-epileptic drugs. <br>➡️ All of them reduce Vitamin B6 availability in the body.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-counter">8 / 15</div>
+    </div>
+
+    <!-- Slide 9: Daily Requirements (RDA) -->
+    <div class="slide">
+        <h2><i class="fa-solid fa-clipboard-list"></i> Daily Requirements (RDA)</h2>
+        <div class="grid-2-even" style="margin-top: 30px;">
+            <div class="glass-card">
+                <table>
+                    <tr><th>Life Stage</th><th>Recommended Amount</th></tr>
+                    <tr><td><strong>Infants</strong> (0 - 6 mo)</td><td>0.1 mg</td></tr>
+                    <tr><td><strong>Infants</strong> (7 - 12 mo)</td><td>0.3 mg</td></tr>
+                    <tr><td><strong>Children</strong> (1 - 3 yrs)</td><td>0.5 mg</td></tr>
+                    <tr><td><strong>Children</strong> (4 - 8 yrs)</td><td>0.6 mg</td></tr>
+                    <tr><td><strong>Children</strong> (9 - 13 yrs)</td><td>1.0 mg</td></tr>
+                    <tr><td><strong>Teens (14-18)</strong></td><td>Boys: 1.3 mg | Girls: 1.2 mg</td></tr>
+                    <tr><td><strong>Adults (19-50)</strong></td><td>1.3 mg</td></tr>
+                    <tr><td><strong>Adults 51+</strong></td><td>Men: 1.7 mg | Women: 1.5 mg</td></tr>
+                </table>
+            </div>
+            <div class="glass-card">
+                <h3>🤰 Focus on Pregnancy and Lactation:</h3>
+                <p>Requirements increase during pregnancy and breastfeeding because B6 is important for fetal brain development and immune function.</p>
+                <ul>
+                    <li><strong>Pregnant</strong> teens and women: 1.9 mg</li>
+                    <li><strong>Breastfeeding</strong> teens and women: 2.0 mg</li>
+                </ul>
+                <h3 style="color: #ff9500; margin-top: 20px;">⚠️ Important notes:</h3>
+                <ul>
+                    <li><strong>Tolerable Upper Intake Level (UL):</strong> For adults 19+ years is 100 mg/day.</li>
+                    <li><strong>For pregnancy:</strong> Doctors sometimes prescribe higher doses of 10-25 mg to reduce morning sickness, but this must be under medical supervision.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-counter">9 / 15</div>
+    </div>
+
+    <!-- Slide 10: Deficiency Overview -->
+    <div class="slide">
+        <h2><i class="fa-solid fa-triangle-exclamation"></i> Deficiency Overview & Signs</h2>
+        <p><strong>Overview:</strong> Isolated Vitamin B6 deficiency is <strong>rare</strong>; it typically occurs in combination with other B-complex vitamin deficiencies. The clinical symptoms primarily affect the <strong>skin</strong>, the <strong>mucous membranes</strong>, and the <strong>nervous system</strong> due to the high metabolic demand in these tissues.</p>
+        <p><strong>Common Risk Factors:</strong> Malnutrition, Chronic alcoholism, Interactions with certain medications (e.g., Isoniazid for TB).</p>
+        
+        <div class="grid-2-even" style="margin-top: 20px;">
+            <div class="glass-card">
+                <h3>👄 Mucocutaneous Signs</h3>
+                <ul>
+                    <li><strong>Seborrheic Dermatitis:</strong> An erythematous, scaly rash that typically appears on the face (nasolabial folds), scalp, and neck.</li>
+                    <li><strong>Glossitis:</strong> Inflammation of the tongue, characterized by a smooth, "beefy red" appearance and loss of papillae.</li>
+                    <li><strong>Cheilosis (Angular Stomatitis):</strong> Painful cracking and redness at the corners of the mouth.</li>
+                </ul>
+            </div>
+            <div class="glass-card">
+                <h3>🧠 Neurological & Psychological</h3>
+                <ul>
+                    <li><strong>Mood Disturbances:</strong> Irritability, anxiety, and depression.</li>
+                    <li><strong>Cognitive Impairment:</strong> Confusion and difficulty concentrating.</li>
+                    <li><strong>Peripheral Neuropathy:</strong> Characterized by "pins and needles" sensations (paresthesia) and numbness in the hands and feet.</li>
+                    <li><strong>Seizures:</strong> In severe cases, particularly in infants.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-counter">10 / 15</div>
+    </div>
+
+    <!-- Slide 11: Deficiency Diseases (Deep Dive) -->
+    <div class="slide">
+        <h2><i class="fa-solid fa-microscope"></i> Deficiency Diseases (Deep Dive)</h2>
+        <p>Vitamin B6 deficiency is a drop in pyridoxine and its forms in the body, causing a lack of the active coenzyme PLP. This disrupts synthesis of heme, neurotransmitters, and amino acids.</p>
+        
+        <div class="grid-2-even" style="margin-top: 20px;">
+            <div class="glass-card">
+                <h3>1. Microcytic Anemia</h3>
+                <p>PLP is needed for heme synthesis. Without B6, we get small pale RBCs. This anemia doesn't improve with iron, only with B6.</p>
+                
+                <h3 style="margin-top: 20px;">2. Seizures in Infants</h3>
+                <p>B6 makes GABA, the brain's calming neurotransmitter. Low B6 = low GABA = seizures. These stop quickly after B6 injection.</p>
+                
+                <h3 style="margin-top: 20px;">3. Weak Immunity</h3>
+                <p>B6 deficiency reduces lymphocytes and antibody production. Patients get more infections and slow wound healing.</p>
+            </div>
+            <div class="glass-card">
+                <h3>4. Heart Disease Risk</h3>
+                <p>B6 breaks down homocysteine. Without B6, homocysteine rises and damages blood vessels, increasing heart attack risk.</p>
+                
+                <h3 style="margin-top: 20px;">5. Peripheral Neuropathy</h3>
+                <p>Severe deficiency damages the myelin sheath of nerves → numbness and tingling in hands and feet.</p>
+                <div class="img-container" style="height: 150px; margin-top: 20px;">
+                    <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=1000&auto=format&fit=crop" class="img-3d" style="height: 100%; object-fit: cover;" alt="[attachment_2](attachment)">
+                </div>
+            </div>
+        </div>
+        <div class="slide-counter">11 / 15</div>
+    </div>
+
+    <!-- Slide 12: Drug Interactions -->
+    <div class="slide">
+        <h2><i class="fa-solid fa-pills"></i> Drug Interactions of Vitamin B6</h2>
+        <div class="grid-2" style="margin-top: 30px;">
+            <div class="glass-card">
+                <h3 style="color: #ff9500;">Drugs whose effectiveness is REDUCED by Vitamin B6:</h3>
+                <ul>
+                    <li><strong>Phenytoin & Phenobarbital:</strong> <br><em>Result:</em> The effectiveness of the drug decreases → Seizures may increase</li>
+                    <li style="margin-top: 15px;"><strong>Levodopa:</strong> <br><em>Result:</em> Its effect is reduced because it is broken down before reaching the brain (Not a problem if taken with Carbidopa)</li>
+                </ul>
+            </div>
+            <div class="glass-card">
+                <h3 style="color: #ff2a6d;">Drugs that LOWER Vitamin B6 levels:</h3>
+                <ul>
+                    <li><strong>Isoniazid:</strong> Causes B6 deficiency → Neuropathy</li>
+                    <li style="margin-top: 15px;"><strong>Penicillamine:</strong> Reduces its absorption</li>
+                    <li style="margin-top: 15px;"><strong>Oral Contraceptives:</strong> Lower its levels → Fatigue + Mild neurological symptoms</li>
+                </ul>
+            </div>
+        </div>
+        <div class="slide-counter">12 / 15</div>
+    </div>
+
+    <!-- Slide 13: Clinical Management -->
+    <div class="slide">
+        <h2><i class="fa-solid fa-stethoscope"></i> Clinical Presentation, Diagnosis & Management</h2>
+        <p>Approach patients with suspected B6 deficiency by correlating clinical features with risk exposures and laboratory tests.</p>
+        
+        <div class="grid-3" style="margin-top: 30px;">
+            <div class="glass-card">
+                <h3 style="color: #05d5ff;">Step 1: Recognize Risk & Signs</h3>
+                <p>Look for mucocutaneous changes, microcytic anemia unresponsive to iron, neuropathy, refractory seizures in infants, or chronic isoniazid use.</p>
+            </div>
+            <div class="glass-card">
+                <h3 style="color: #05d5ff;">Step 2: Confirm with Labs</h3>
+                <p>Measure plasma PLP (preferred), CBC (microcytic anemia), and consider concurrent B12/folate levels. Review medication list carefully.</p>
+            </div>
+            <div class="glass-card">
+                <h3 style="color: #05d5ff;">Step 3: Treat & Monitor</h3>
+                <p>Oral pyridoxine (typically 10-50 mg/day) corrects most deficiencies. Reassess symptoms and PLP, and address underlying causes (e.g., stop offending drug, treat malabsorption).</p>
+            </div>
+        </div>
+        <div class="img-container" style="height: 300px; margin-top: 40px;">
+            <img src="https://images.unsplash.com/photo-1584308666744-24d5e4a8360d?q=80&w=1500&auto=format&fit=crop" class="img-3d" style="height: 100%; object-fit: cover;" alt="">
+        </div>
+        <div class="slide-counter">13 / 15</div>
+    </div>
+
+    <!-- Slide 14: Toxicity -->
+    <div class="slide">
+        <h2><i class="fa-solid fa-skull-crossbones"></i> Toxicity of Vitamin B6</h2>
+        <div class="grid-2" style="margin-top: 30px;">
+            <div class="img-container">
+                <img src="https://images.unsplash.com/photo-1614850715649-1d0106293bd1?q=80&w=1000&auto=format&fit=crop" class="img-3d" alt="">
+            </div>
+            <div>
+                <div class="glass-card" style="margin-bottom: 30px;">
+                    <h3>When does it become toxic?</h3>
+                    <ul>
+                        <li><strong>100 mg daily</strong> for a prolonged period</li>
+                        <li><strong>High risk at:</strong> ≥200 mg daily Or very large doses (≥500 mg)</li>
+                        <li><strong>The important factor:</strong> <em>Prolonged use</em> is the main cause. A single dose usually does not cause a problem.</li>
+                    </ul>
+                </div>
+                <div class="glass-card">
+                    <h3 style="color: #ff2a6d;">Effect of High Doses on Nerves</h3>
+                    <p><strong>Primary condition:</strong> Peripheral Neuropathy</p>
+                    <ul>
+                        <li><strong>Mechanism:</strong> Damage to sensory nerves and impairment of nerve signal transmission.</li>
+                        <li><strong>Sensory symptoms:</strong> Numbness, Tingling, Burning sensation. Starts in hands and feet. Pattern: Glove & Stocking.</li>
+                        <li><strong>Motor:</strong> Loss of balance, Difficulty walking (Ataxia).</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-weight: bold; color: #ffd166;">Is the damage permanent? <br>If stopped early → May improve. If continued for a long time → May be permanent.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-counter">14 / 15</div>
+    </div>
+
+    <!-- Slide 15: Recommendations & Summary -->
+    <div class="slide">
+        <h2><i class="fa-solid fa-star"></i> Practical Recommendations & Final Summary</h2>
+        <div class="grid-2-even" style="margin-top: 10px;">
+            <div class="glass-card">
+                <h3 style="color: #558df0;">Practical Recommendations (Clinicians)</h3>
+                <ul>
+                    <li><strong>Diet First:</strong> Encourage balanced intake of animal and plant sources; use gentle cooking methods.</li>
+                    <li><strong>Medication Review:</strong> Provide prophylactic pyridoxine during isoniazid therapy to prevent neuropathy.</li>
+                    <li><strong>Pregnancy & Lactation:</strong> Ensure meeting increased RDA (1.9-2.0 mg/day). Treat morning sickness strictly with supervised dosing.</li>
+                    <li><strong>Toxicity Awareness:</strong> Counsel against excessive over-the-counter supplementation (>100 mg/day long term). Stop supplement if neuropathy symptoms emerge.</li>
+                </ul>
+            </div>
+            <div class="glass-card">
+                <h3 style="color: #558df0;">Strategic Summary</h3>
+                <p>Vitamin B6 is a water-soluble essential cofactor. Its active form, PLP, acts as a key player in over 100 enzymatic reactions, primarily focusing on Amino Acid metabolism, Heme biosynthesis, and the production of vital Neurotransmitters like Serotonin and GABA.</p>
+                <p><strong>Clinical Implications:</strong> While deficiency leads to Microcytic Anemia and neurological disturbances, we must warn against Toxicity. Excessive intake leads to irreversible Peripheral Neuropathy.</p>
+                
+                <div style="margin-top: 20px; padding: 20px; background: rgba(255,255,255,0.15); border-radius: 10px; text-align: center;">
+                    <p style="margin:0; font-size: 1.6rem; font-style: italic; color: #fff;">"In conclusion: Vitamin B6 may be required in micro-amounts, but its impact on our physical and mental health is macro. It is truly the bridge between nutrition and neurology."</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-counter">15 / 15</div>
+    </div>
+
+</div>
+
+<!-- Auto Scaling Logic -->
+<script>
+    const presentationArea = document.getElementById('presentation-area');
+    const TARGET_WIDTH = 1920;
+    const TARGET_HEIGHT = 1080;
+
+    function resizePresentation() {
+        const scaleX = window.innerWidth / TARGET_WIDTH;
+        const scaleY = window.innerHeight / TARGET_HEIGHT;
+        const scale = Math.min(scaleX, scaleY); 
+        presentationArea.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+
+    window.addEventListener('resize', resizePresentation);
+    resizePresentation(); 
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function updateSlides() {
+        slides.forEach((slide, index) => {
+            if (index === currentSlide) {
+                slide.classList.add('active');
+            } else {
+                slide.classList.remove('active');
+            }
+        });
+        
+        prevBtn.disabled = currentSlide === 0;
+        nextBtn.disabled = currentSlide === slides.length - 1;
+    }
+
+    function changeSlide(direction) {
+        currentSlide += direction;
+        if (currentSlide < 0) currentSlide = 0;
+        if (currentSlide >= slides.length) currentSlide = slides.length - 1;
+        updateSlides();
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+            changeSlide(1);
+        } else if (e.key === 'ArrowLeft') {
+            changeSlide(-1);
+        }
+    });
+
+    updateSlides();
+</script>
+
+</body>
+</html>
+
+
+```
